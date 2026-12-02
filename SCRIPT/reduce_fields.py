@@ -98,7 +98,7 @@ def reduce_fields(infile,tmask,invars=None,coords=None,wgtsfiles=None,wgtsnames=
 
     for cube in cubes[1:]:
         assert cubes[0].shape == cube.shape, "All input cubes must have the same shape"
-    
+        
     for i, cube in enumerate(cubes):
 
         depth_coord = next(
@@ -113,7 +113,7 @@ def reduce_fields(infile,tmask,invars=None,coords=None,wgtsfiles=None,wgtsnames=
             depth_index = tuple([0 if i == depth_index else slice(None) for i in range(cube.data.ndim)]) # index to filter surface
             tmask = tmask_cube.data[nav_lev_index]
             cube = cube[depth_index]
-        elif surface or not has_depth:
+        elif surface or not has_depth:            
             tmask = tmask_cube.data[nav_lev_index]
         elif has_depth:
             tmask = tmask_cube.data

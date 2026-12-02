@@ -19,6 +19,7 @@ if __name__ == "__main__":
      Fsection = sys.argv[1] # NetCDF file of the brokenline section
      label    = sys.argv[2] # to be used on the name of the output file 
      int_dir  = sys.argv[3] # direction of integration: "top2bot" or "bot2top"
+     print(Fsection)
 
      ds = xr.open_dataset(Fsection).squeeze(dim='y')
      #ds = ds.rename_dims({'time_counter':'t','deptht':'z'})

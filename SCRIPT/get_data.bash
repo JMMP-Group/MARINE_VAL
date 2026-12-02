@@ -10,6 +10,7 @@ FREQ=$2
 GRID=$3
 TAGLIST=${@:4}
 
+
 FILTER=${EXEPATH}/FILTERS/filter_${GRID}
 GRID_CAT=$(echo $GRID | awk -F'[-_]' '{print $NF}')
 
@@ -24,11 +25,15 @@ if [[ -n "${NMLPATH}" && -f "${NMLPATH}" ]]; then
    cn_votemper=$(sed -n "s/.*cn_votemper\s*=\s*'\([^']*\)'.*/\1/p" "${NMLPATH}")
    cn_vosaline=$(sed -n "s/.*cn_vosaline\s*=\s*'\([^']*\)'.*/\1/p" "${NMLPATH}")
    cn_somxl010=$(sed -n "s/.*cn_somxl010\s*=\s*'\([^']*\)'.*/\1/p" "${NMLPATH}")
+   cn_ve3uvvl=$(sed -n "s/.*cn_ve3uvvl\s*=\s*'\([^']*\)'.*/\1/p" "${NMLPATH}")
+   cn_ve3vvvl=$(sed -n "s/.*cn_ve3vvvl\s*=\s*'\([^']*\)'.*/\1/p" "${NMLPATH}")
 fi
 # fallback variable names as used in SCRIPT's
 : ${cn_votemper:=thetao_pot}
 : ${cn_vosaline:=so_pra}
 : ${cn_somxl010:=somxzint1}
+: ${cn_ve3uvvl:=thkcelluo}
+: ${cn_ve3vvvl:=thkcellvo}
 
 
 # get data
@@ -47,9 +52,11 @@ FILE_LST=""
 for TAG in $TAGLIST;do
    if   [ $FREQ == '5d'  ]; then FILE_LST="$FILE_LST $(moo ls moose:/crum/$RUNID/${CRUM_FREQ}.nc.file/*_${FREQ}_${GRID}_${TAG}.nc)"
    elif [ $FREQ == 'i1m' ]; then FILE_LST="$FILE_LST $(moo ls moose:/crum/$RUNID/${CRUM_FREQ}.nc.file/*_1m_${TAG}.nc)"
-   else FILE_LST="$FILE_LST $(moo ls moose:/crum/$RUNID/${CRUM_FREQ}.nc.file/*_${RUNID:2}o_${FREQ}_${TAG}*_${GRID}.nc)"; 
+   else 
+   FILE_LST="$FILE_LST $(moo ls moose:/crum/$RUNID/${CRUM_FREQ}.nc.file/*_${RUNID:2}o_${FREQ}_${TAG}*_${GRID}.nc)"; 
    fi
 done
+echo "Files to retrieve from MASS: $FILE_LST"
 
 MOO_GET_LIST=""
 MOO_RESTORED_LIST=""
@@ -68,10 +75,12 @@ done
 
 
 if [[ -n "$MOO_GET_LIST" ]];then 
+
    echo "Executing command : moo filter $FILTER $MOO_GET_LIST ."
    moo filter $FILTER $MOO_GET_LIST . 
-
    FILE=${FILE#*${CRUM_FREQ}.nc.file/}
+  
+   
    echo $FILE
    # Set standard_name for depth coordinate so Iris will recognise it:
    [[ "$FILE" =~ *grid-T\.nc ]] && depvar="deptht"
@@ -112,6 +121,24 @@ if [[ -n "$MOO_GET_LIST" ]];then
          rm -f tmp.nc
       fi
    fi
+   if [[ "$RUNID" == "u-aw310" ]]; then
+      echo "UKESM1.0 CMIP6 piControl"
+      if [[ $FILE == *grid-U.nc ]]; then   
+         echo "Renaming U-grid variables to match SCRIPT's"
+         echo $FILE 
+         ncks -v thkcello $FILE tmp.nc
+         ncrename -v "thkcello,${cn_ve3uvvl}" tmp.nc
+         ncks -A tmp.nc $FILE
+         rm -f tmp.nc
+      fi
+      if [[ $FILE == *grid-V.nc ]]; then   
+         echo "Renaming V-grid variables to match SCRIPT's"
+         ncks -v thkcello $FILE tmp.nc
+         ncrename -v "thkcello,${cn_ve3vvvl}" tmp.nc
+         ncks -A tmp.nc $FILE
+         rm -f tmp.nc
+      fi
+   fi
    ncks -v ${cn_somxl010} $FILE tmp.nc
    ncrename -v "${cn_somxl010},somxzint1" tmp.nc 
    ncks -A tmp.nc $FILE
@@ -121,7 +148,9 @@ fi
 
 
 for MFILE in ${FILE_LST}; do
+
    FILE=${MFILE#*${CRUM_FREQ}.nc.file/}
+   
    if [ -f $FILE ]; then 
       TIME=$(ncdump -h $FILE | grep UNLIMITED | sed -e 's/(//' | awk '{print $6}')
 #      SIZEMASS=`moo ls -l $MFILE | awk '{ print $5}'`

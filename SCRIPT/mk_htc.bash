@@ -59,6 +59,7 @@ if [[ ! -f $OBS_DONE_FLAG ]]; then
    ijbox=$($CDFPATH/cdffindij -w ${MIN_LON} ${MAX_LON} ${MIN_LAT} ${MAX_LAT} -c $MESHF -p T | tail -2 | head -1 )
    echo "ijbox : $ijbox"
    # assumes 75 levels in ocean:
+   echo "running $CDFPATH/cdfheatc -f $OBS_CON_TEM -zoom ${ijbox} 1 75 -M ${TMASK} tmask -o $DATPATH/$RUNID/$FILEOUT"
    $CDFPATH/cdfheatc -f $OBS_CON_TEM -zoom ${ijbox} 1 75 -M ${TMASK} tmask -o $DATPATH/$RUNID/$FILEOUT
    cd ../
    # compute subp_obs
