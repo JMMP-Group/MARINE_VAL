@@ -1,36 +1,92 @@
  runid     |     name            |   line   |   color       |
- u-ak108   | GC3.1 N216-eORCA1   | -    | blue           |
- u-ap466   | GC3.1 N216-eORCA1   | -    | blue           |
- u-ai758   | GC3.1 N216-eORCA025 | -    | chocolate      |
- u-aj368   | GC3.1 N216-eORCA025 | -    | chocolate      |
- u-aj209   | GC3.1 N96-eORCA025  | --   | chocolate      |
- u-aj393   | GC3.1 N216-eORCA12  | -    | darkorchid     |
- u-ar685   | GC3.1N96025       | --       | royalblue     |
- u-bj000   | GC4.0N96025       | --       | chocolate     |
- u-bu697   | GC5 NEMO 4.0.1    | --       | lightcoral    |
- u-bv120   | GC5 NEMO 4.0.1 OI drag x2 | --  |  dodgerblue  |
- u-bs129   | GC5P N96O025 CNTRL| -        | sienna        |
- u-bt100   | GC5P Wk GM 150    | -        | firebrick     |    
- u-bt235   | GC5P Smag 2.0     | -        | purple        |  
- u-bu016   | GC5P loc par slp  | -        | sandybrown    |
- u-bt771   | GC5P Wk GM 300    | -        | navy          |
- u-bw658   | GC5P WKgm 4ad lps | -        | green         |
- u-cb088   | GC5P long timestep         | -.       | gray          |              
- u-cn045   | GC5P + SO package          | -.       | goldenrod     | 
- u-cb189   | GC5P rough bathymetry      | -.       | mediumorchid  |              
- u-cj671   | GC5P GEBCO2021 bathy       | -.       | tomato        | 
- u-cj672   | GC5P GEBCO2021 bathy S21TT | -.       | deepskyblue   | 
- u-cl518   | GC5 GO8p7 new bathy        | -        | fuchsia        |
- u-cl519   | GC5 GO8p7 new bathy no partial slip | - | chartreuse   |
- u-cl520   | GC5 GO8p7 new bathy no SO package   | - | deepskyblue  |
- u-cl681   | GC5 GO8p7                  | -        | goldenrod      |
- u-cl937   | GC5 GO8p8                  | --       | goldenrod      |
- u-cl910   | GC5 GO8p7 no SO package    | -        | gray           |
- u-cm019   | GC5 present day forcing    | -        | dodgerblue     |
- u-cm163   | GC5 4xCO2                  | -        | tomato         |
- u-cn200   | GC5 GO8p7 bathy edits 20220404 NoBfrInc NoParSlp | -   | red |
- u-cn202   | GC5 GO8p8 bathy edits 20220404 NoBfrInc NoParSlp | --  | red |
- u-cn315   | GC5 #577.10.1 N96-eORCA025  | -         | gold |  
- u-cn049   | GC5 #577.10.1 N216-eORCA025 | --        | gold | 
- u-dl879   | GOSI10p2.1 eORCA025 | -    | green          |
- u-dm257   | GOSI10p3.0          | -    | fuchsia        |
+ u-dv765  | test run  | -    | blue           |
+ u-dx297  | dx297: esm-piControl UKESM1.3 | -    | red          |
+ u-dw498  | old esm-piControl UKESM1.3 | -    | orange          |
+ u-dv341  | UKCM2     | -    | magenta    |
+ u-dw515  | GOSI10    | -    | red      |
+ u-dx606  | dx606: conc-piControl UKESM1.3 | - | black |
+ u-dy029  | 1pctCO2 UKESM1.3 | -  | blue |
+ u-dy157  | 4xCO2 UKESM1.3 | -  | green |
+ u-dx235  | dx235: UKESM1.3 hist#1 | - | blue |
+ u-dy000  | dy000: UKESM1.3 hist#2 | - | green | 
+ u-dy127  | dy127: UKESM1.3 hist#3 | - | magenta |
+ u-dx892  | UKESM1.3 JULES namelist change for rock tiles | - | blue |
+ u-dx891  | dx891: UKESM1.3 hist rock tile namelist fix | - | yellow |
+ u-dy901  | dy901: conc-piC UKESM1.3 (namelist, CH4) | - | blue |
+ u-dz089  | dz089: conc-piC UKESM1.3 Gen1b | - | blue |
+ u-dy847  | dy847: esm-piC UKESM1.3 Gen1b | - | black |
+ u-ec262  | ec262: esm-piC UKESM1.3 CMIP6 | - | pink |
+ u-dy919  | dy919: esm-hist#1 | - | seagreen |
+ u-dz099  | dz099: esm-hist#2 | - | seagreen | 
+ u-dz144  | dz144: esm-hist#3 | - | seagreen | 
+ u-dz190  | dz190: esm-hist#4 | - | seagreen | 
+ u-dz333  | dz333: esm-hist#5 | - | seagreen |
+ u-dz519  | dz519: esm-hist#6 | - | seagreen | 
+ u-ea061  | ea061: esm-hist#7 | - | seagreen |
+ u-ea104  | ea104: esm-hist#8 | - | seagreen | 
+ u-aw310  | aw310: conc-piC UKESM1.0 CMIP6 | - | red |
+ u-dz178  | dz178: abrupt 4xCO2 UKESM1.3 | - | magenta |
+ u-dz191  | dz191: 1%CO2 UKESM1.3  | - | orange |
+ u-dz567  | dz567: conc-hist#1 | - | aqua |
+ u-dz790  | dz790: conc-hist#2 | - | aqua |
+ u-ea089  | ea089: conc-hist#3 | - | aqua |
+ u-ea062  | ea062: conc-hist#4 | - | aqua |
+ u-ea978  | ea978: conc-hist#5 | - | aqua |
+ u-ea983  | ea983: conc-hist#6 | - | aqua |
+ u-eb095  | eb095: conc-hist#7 | - | aqua |
+ u-ea987  | ea987: conc-hist#8 | - | aqua |
+ u-ec362  | ec362: esm-hist#1 CMIP6 | - | orchid |
+ u-ec833  | ec833: esm-hist#2 CMIP6 | - | orchid |
+ u-ed601  | ed601: esm-hist#3 CMIP6 | - | orchid |
+ u-ed337  | ed337: esm-hist#4 CMIP6 | - | orchid |
+ u-bc179  | bc179: UKESM1.0 CMIP6 conc-hist | -  | orange |
+ u-by791  | by791: UKESM1.1 CMIP6 conc-hist | -  | pink |
+ u-by230  | by230: UKESM1.1 CMIP6 conc-piControl | - | orange |
+ u-ea784  | ea784: esm-scenH#1 | - | red |
+ u-ea787  | ea787: esm-scenH#2 | - | red |
+ u-ea811  | ea811: esm-scenH#3 | - | red |
+ u-eb511  | eb511: esm-scenH#4 | - | red |
+ u-ea804  | ea804: esm-scenH#5 | - | red |
+ u-ea932  | ea932: esm-scenH#6 | - | red |
+ u-eb409  | eb409: esm-scenH#7 | - | red |
+ u-eb254  | eb254: esm-scenH#8 | - | red |
+ u-eb456  | eb456: esm-scenM#1 | - | yellow |
+ u-eb519  | eb519: esm-scenM#2 | - | yellow |
+ u-eb603  | eb603: esm-scenM#3 | - | yellow |
+ u-eb517  | eb517: esm-scenM#4 | - | yellow |
+ u-eb541  | eb541: esm-scenM#5 | - | yellow |
+ u-eb522  | eb522: esm-scenM#6 | - | yellow |
+ u-eb543  | eb543: esm-scenM#7 | - | yellow |
+ u-eb555  | eb555: esm-scenM#8 | - | yellow |
+ u-ea789  | ea789: esm-scenVL#1 | - | blue |
+ u-ea788  | ea788: esm-scenVL#2 | - | blue |
+ u-ea812  | ea812: esm-scenVL#3 | - | blue |
+ u-eb512  | eb512: esm-scenVL#4 | - | blue |
+ u-ea829  | ea829: esm-scenVL#5 | - | blue |
+ u-ea934  | ea934: esm-scenVL#6 | - | blue |
+ u-eb417  | eb417: esm-scenVL#7 | - | blue |
+ u-eb143  | eb143: esm-scenVL#8 | - | blue |
+ u-ed754  | ed754: esm-scenHL#1 | - | orange |
+ u-ed668  | ed668: esm-scenHL#2 | - | orange |
+ u-ed751  | ed751: esm-scenHL#3 | - | orange |
+ u-ed804  | ed804: esm-scenHL#4 | - | orange |
+ u-ed815  | ed815: esm-scenHL#5 | - | orange |
+ u-ed798  | ed798: esm-scenHL#6 | - | orange |
+ u-ed891  | ed891: esm-scenHL#7 | - | orange |
+ u-ed855  | ed855: esm-scenHL#8 | - | orange |
+ u-eb408  | eb408: conc-scenH#1 | - | darkred |
+ u-eb383  | eb383: conc-scenH#2 | - | darkred |
+ u-eb056  | eb056: conc-scenH#3 | - | darkred | 
+ u-eb841  | eb841: conc-scenH#4 | - | darkred |
+ u-ec514  | ec514: conc-scenH#8 | - | darkred |
+ u-eb410  | eb410: conc-scenVL#1 | - | royalblue |
+ u-eb393  | eb393: conc-scenVL#2 | - | royalblue |
+ u-eb161  | eb161: conc-scenVL#3 | - | royalblue | 
+ u-eb840  | eb840: conc-scenVL#4 | - | royalblue | 
+ u-ec539  | ec539: conc-scenVL#8 | -  | royalblue | 
+ u-ee191  | ee191: conc-scenHL#1 | - | goldenrod |
+ u-ee067  | ee067: conc-scenHL#2 | - | goldenrod |
+ u-ed905  | ed905: conc-scenHL#3 | - | goldenrod |
+ u-ee038  | ee038: conc-scenHL#4 | - | goldenrod |
+ u-ea841  | ea841: like ea787 but 45 min timestep and atm perturbation | -- | red | 
+
