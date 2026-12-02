@@ -21,9 +21,6 @@ for suiteId in $runs ; do
   DATPATH_LINE=$(grep -E '^export DATPATH=' param.bash | head -n1)
   eval "$DATPATH_LINE"
 
-  DATPATH_LINE=$(grep -E '^export GET_MOOMIN=' param.bash | head -n1)
-  eval "$DATPATH_LINE"
-
   # determine last year already processed in ${DATPATH}/${suiteId}
   last_proc_year=""
   if [[ -d "${DATPATH}/${suiteId}" ]]; then
@@ -33,21 +30,12 @@ for suiteId in $runs ; do
   # determine last year available on MASS (best-effort using `moo ls`); fall back to configured $yend
   last_mass_year=""
   first_mass_year=""
-  #echo "$GET_MOOMIN"
-  
-  if [[ "$GET_MOOMIN" == "1" ]]; then
-      
-      MASS_START=$(ls /data/scratch/cmip7runs/u-dz518/retrieved/${suiteId}/nemo*grid-T.nc | head -1)
-      first_mass_year=$(echo "$MASS_START" | grep -oE '[0-9]{4}' | head -1)
-      MASS_END=$(ls /data/scratch/cmip7runs/u-dz518/retrieved/${suiteId}/nemo*grid-T.nc | tail -1)
-      last_mass_year=$(echo "$MASS_END" | grep -oE '[0-9]{4}' | head -1)
-  else
-      #echo "I am here"
-      MASS_START=$(moo ls moose:/crum/${suiteId}/ony.nc.file/nemo*grid-T.nc | head -1)
-      first_mass_year=$(echo "$MASS_START" | grep -oE '[0-9]{4}' | head -1)
-      MASS_END=$(moo ls moose:/crum/${suiteId}/ony.nc.file/nemo*grid-T.nc | tail -1)
-      last_mass_year=$(echo "$MASS_END" | grep -oE '[0-9]{4}' | head -1)
-  fi
+
+  MASS_START=$(moo ls moose:/crum/${suiteId}/ony.nc.file/nemo*grid-T.nc | head -1)
+  first_mass_year=$(echo "$MASS_START" | grep -oE '[0-9]{4}' | head -1)
+  MASS_END=$(moo ls moose:/crum/${suiteId}/ony.nc.file/nemo*grid-T.nc | tail -1)
+  last_mass_year=$(echo "$MASS_END" | grep -oE '[0-9]{4}' | head -1)
+ 
     
   
 

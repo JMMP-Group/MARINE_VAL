@@ -49,7 +49,6 @@ runRETRIEVE_DATA=1  # Set to 1 to retrieve data from MASS, 0 if you have previou
 # Set to 1 if you use output with NEMO3.6 (e.g. UKESM1.3)
 export usePRENEMO4=1
 export useTEOS10=0
-export GET_MOOMIN=1  # Set to 1 to download files from MASS using `moo get` instead of `moo filter` (useful if you have a very old version of moo that does not support `moo filter`)
 
 RUNALL=0       # run all possible metrics
 
