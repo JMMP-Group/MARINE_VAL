@@ -4,7 +4,7 @@
 ##### You want to set RUNEXP and which .sh to run
 
 # ---- set-up ---- 
-RUNEXP="EXP_RUN"
+RUNEXP="EXP_UKESM1-3_historical"  # experiment to run
 
 
 # ---- linking definitions ----
@@ -17,7 +17,7 @@ for f in EXP/${RUNEXP}/*; do
 done
 
 # ---- running ----
-sh "run_monitoring.sh"  
+sh "run_monitoring_hist.sh"  
 
 
 # ---- cleanup ----
