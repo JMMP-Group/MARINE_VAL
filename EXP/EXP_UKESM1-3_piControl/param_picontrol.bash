@@ -95,7 +95,7 @@ runSST_NWCorner=1   # Mean SST anomaly off Newfoundland
 #                     # at various locations. Currently, VALNA isolates and averages the 
 #                     # Irminger and Icelandic basins at the osnap observational cross-section.
 
-runGSL_NAC=1        # GS separation latitude and NA current latitude
+runGSL_NAC=0        # GS separation latitude and NA current latitude
 runMedOVF=0         # Mediterranean overflow water max salinity and corresponding depth
 
 # VALTRANS (Transports and exchanges in straits)

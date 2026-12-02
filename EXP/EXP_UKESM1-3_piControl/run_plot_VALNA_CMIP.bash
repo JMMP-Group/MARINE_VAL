@@ -152,8 +152,8 @@ convert ${KEY}_AMOC.png            -crop 1240x1040+0+0 tmp04.png
 convert ${KEY}_MXL_LAB_MEAN.png    -crop 1240x1040+0+0 tmp05.png 
 convert ${KEY}_SSS_LabSea.png      -crop 1240x1040+0+0 tmp06.png #
 convert ${KEY}_SST_newf.png        -crop 1240x1040+0+0 tmp07.png #
-convert ${KEY}_GSL.png             -crop 1240x1040+0+0 tmp08.png #
-convert ${KEY}_NAC.png             -crop 1240x1040+0+0 tmp09.png #
+#convert ${KEY}_GSL.png             -crop 1240x1040+0+0 tmp08.png #
+#convert ${KEY}_NAC.png             -crop 1240x1040+0+0 tmp09.png #
 convert ${KEY}_medovf_salinity.png -crop 1240x1040+0+0 tmp10.png #
 convert ${KEY}_medovf_depth.png    -crop 1240x1040+0+0 tmp11.png #
 convert ${KEY}_OSNAP_west.png      -crop 1240x1040+0+0 tmp12.png #
@@ -176,10 +176,14 @@ convert runidname.png   -trim    -bordercolor White -border 20 tmp-1.png
 
 ## ORIGINAL SET OF VALNA METRICS:
 ## # compose the image
-## convert \( tmp01.png tmp02.png tmp03.png tmp04.png +append \) \
-##         \( tmp05.png tmp06.png tmp07.png tmp08.png +append \) \
-##         \( tmp09.png tmp10.png tmp11.png tmp12.png +append \) \
-##            tmp13.png tmp14.png -append -trim -bordercolor White -border 50 $KEY.png
+#convert \( tmp01.png tmp02.png tmp03.png tmp05.png +append \) \
+#         \( tmp04.png tmp06.png tmp07.png tmp00.png  +append \) \
+#         \( tmp08.png tmp09.png  +append \) \
+#           tmp-2.png -append -trim -bordercolor White -border 50 $KEY.png
+
+convert \( tmp01.png tmp02.png tmp03.png tmp05.png +append \) \
+         \( tmp04.png tmp06.png tmp07.png tmp00.png  +append \) \
+           tmp-2.png -append -trim -bordercolor White -border 50 $KEY.png
 
 ## REDUCED SET OF METRICS:
 # compose the image
@@ -195,16 +199,16 @@ convert runidname.png   -trim    -bordercolor White -border 20 tmp-1.png
 #           tmp-2.png tmp-1.png -append -trim -bordercolor White -border 50 ${KEY}-1.png
 
 # compose surface dynamics and T/S plot
-convert \( tmp01.png tmp02.png tmp03.png +append \) \
-        \( tmp04.png tmp00.png tmp05.png +append \) \
-        \( tmp06.png tmp07.png tmp08.png +append \) \
-           tmp-2.png tmp-1.png -append -trim -bordercolor White -border 50 ${KEY}-1.png
+#convert \( tmp01.png tmp02.png tmp03.png +append \) \
+#        \( tmp04.png tmp00.png tmp05.png +append \) \
+#        \( tmp06.png tmp07.png tmp08.png +append \) \
+#           tmp-2.png tmp-1.png -append -trim -bordercolor White -border 50 ${KEY}-1.png
 
 # compose surface dynamics and T/S plot
-convert \( tmp09.png tmp10.png tmp11.png +append \) \
-        \( tmp12.png tmp13.png tmp14.png +append \) \
-        \( tmp15.png tmp16.png tmp00.png +append \) \
-           tmp-2.png tmp-1.png -append -trim -bordercolor White -border 50 ${KEY}-2.png
+#convert \( tmp09.png tmp10.png tmp11.png +append \) \
+#        \( tmp12.png tmp13.png tmp14.png +append \) \
+#        \( tmp15.png tmp16.png tmp00.png +append \) \
+#           tmp-2.png tmp-1.png -append -trim -bordercolor White -border 50 ${KEY}-2.png
 
 # compose deep dynamics
 #convert \( tmp01.png tmp12.png tmp13.png +append \) \
@@ -224,5 +228,6 @@ rm runidname.png
 rm legend.png
 
 #display
+#display -resize 30% $KEY.png
 #display -resize 30% $KEY-1.png
 #display -resize 30% $KEY-2.png
